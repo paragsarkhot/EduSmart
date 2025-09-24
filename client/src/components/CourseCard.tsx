@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Clock, Star, Users, Play } from "lucide-react";
+import { useLocation } from "wouter";
 
 interface CourseCardProps {
   id: string;
@@ -33,6 +34,7 @@ export default function CourseCard({
   progress,
   isEnrolled = false,
 }: CourseCardProps) {
+  const [, navigate] = useLocation();
   const levelColors = {
     Beginner: "bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400",
     Intermediate: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/20 dark:text-yellow-400",
@@ -107,7 +109,14 @@ export default function CourseCard({
           size="sm"
           variant={isEnrolled ? "secondary" : "default"}
           data-testid={`button-action-${id}`}
-          onClick={() => console.log(`${isEnrolled ? 'Continue' : 'Enroll'} clicked for course ${id}`)}
+          onClick={() => {
+            if (isEnrolled) {
+              navigate(`/course/${id}`);
+            } else {
+              // Handle enrollment logic here
+              console.log(`Enroll clicked for course ${id}`);
+            }
+          }}
         >
           {isEnrolled ? "Continue" : "Enroll Now"}
         </Button>
