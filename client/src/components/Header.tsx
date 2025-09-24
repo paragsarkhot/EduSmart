@@ -1,0 +1,121 @@
+import { Link, useLocation } from "wouter";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Bell, Search, Menu, User, BookOpen, BarChart3 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+interface HeaderProps {
+  onMenuClick?: () => void;
+  showMenuButton?: boolean;
+}
+
+export default function Header({ onMenuClick, showMenuButton = false }: HeaderProps) {
+  const [location] = useLocation();
+
+  return (
+    <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
+      <div className="container flex h-16 items-center justify-between px-4">
+        <div className="flex items-center gap-4">
+          {showMenuButton && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onMenuClick}
+              data-testid="button-menu-toggle"
+            >
+              <Menu className="h-5 w-5" />
+            </Button>
+          )}
+          <Link href="/" data-testid="link-home">
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-md bg-primary flex items-center justify-center">
+                <BookOpen className="h-5 w-5 text-primary-foreground" />
+              </div>
+              <span className="font-bold text-lg">EduSmart</span>
+            </div>
+          </Link>
+        </div>
+
+        <nav className="hidden md:flex items-center gap-6">
+          <Link 
+            href="/courses" 
+            data-testid="link-courses"
+            className={`text-sm font-medium transition-colors hover:text-primary ${
+              location === '/courses' ? 'text-primary' : 'text-muted-foreground'
+            }`}
+          >
+            Courses
+          </Link>
+          <Link 
+            href="/dashboard" 
+            data-testid="link-dashboard"
+            className={`text-sm font-medium transition-colors hover:text-primary ${
+              location === '/dashboard' ? 'text-primary' : 'text-muted-foreground'
+            }`}
+          >
+            Dashboard
+          </Link>
+          <Link 
+            href="/progress" 
+            data-testid="link-progress"
+            className={`text-sm font-medium transition-colors hover:text-primary ${
+              location === '/progress' ? 'text-primary' : 'text-muted-foreground'
+            }`}
+          >
+            Progress
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2 relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
+            <Input
+              placeholder="Search courses..."
+              className="w-64 pl-10"
+              data-testid="input-search"
+            />
+          </div>
+
+          <Button 
+            variant="ghost" 
+            size="icon"
+            data-testid="button-notifications"
+          >
+            <Bell className="h-5 w-5" />
+            <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 text-xs">
+              2
+            </Badge>
+          </Button>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                <Avatar className="h-8 w-8" data-testid="avatar-user">
+                  <AvatarImage src="" alt="Student" />
+                  <AvatarFallback>JS</AvatarFallback>
+                </Avatar>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end">
+              <DropdownMenuItem data-testid="menu-profile">
+                <User className="mr-2 h-4 w-4" />
+                Profile
+              </DropdownMenuItem>
+              <DropdownMenuItem data-testid="menu-settings">
+                <BarChart3 className="mr-2 h-4 w-4" />
+                Settings
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+    </header>
+  );
+}
