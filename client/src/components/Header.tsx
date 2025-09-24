@@ -43,7 +43,7 @@ export default function Header({ onMenuClick, showMenuButton = false }: HeaderPr
           </Link>
         </div>
 
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden lg:flex items-center gap-6">
           <Link 
             href="/courses" 
             data-testid="link-courses"
@@ -73,12 +73,12 @@ export default function Header({ onMenuClick, showMenuButton = false }: HeaderPr
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2 relative">
+        <div className="flex items-center gap-2 lg:gap-3">
+          <div className="hidden md:flex items-center gap-2 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
               placeholder="Search courses..."
-              className="w-64 pl-10"
+              className="w-48 lg:w-64 pl-10"
               data-testid="input-search"
             />
           </div>
@@ -86,10 +86,11 @@ export default function Header({ onMenuClick, showMenuButton = false }: HeaderPr
           <Button 
             variant="ghost" 
             size="icon"
+            className="relative"
             data-testid="button-notifications"
           >
-            <Bell className="h-5 w-5" />
-            <Badge className="absolute -top-1 -right-1 h-4 w-4 rounded-full p-0 text-xs">
+            <Bell className="h-4 w-4 lg:h-5 lg:w-5" />
+            <Badge className="absolute -top-1 -right-1 h-3 w-3 lg:h-4 lg:w-4 rounded-full p-0 text-xs">
               2
             </Badge>
           </Button>
