@@ -11,6 +11,7 @@ import Courses from "@/pages/Courses";
 import StudentDashboard from "@/pages/StudentDashboard";
 import Progress from "@/pages/Progress";
 import CourseViewer from "@/pages/CourseViewer";
+import Whiteboard from "@/pages/Whiteboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/dashboard" component={StudentDashboard} />
       <Route path="/progress" component={Progress} />
       <Route path="/course/:id" component={CourseViewer} />
+      <Route path="/whiteboard" component={Whiteboard} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>

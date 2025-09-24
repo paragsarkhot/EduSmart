@@ -71,6 +71,15 @@ export default function Header({ onMenuClick, showMenuButton = false }: HeaderPr
           >
             Progress
           </Link>
+          <Link 
+            href="/whiteboard" 
+            data-testid="link-whiteboard"
+            className={`text-sm font-medium transition-colors hover:text-primary ${
+              location === '/whiteboard' ? 'text-primary' : 'text-muted-foreground'
+            }`}
+          >
+            Whiteboard
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2 lg:gap-3">
