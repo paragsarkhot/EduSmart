@@ -17,6 +17,7 @@ export default defineConfig({
         ]
       : []),
   ],
+  base:process.env.VITE_BASE_PATH || "/EduSmart",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "client", "src"),
